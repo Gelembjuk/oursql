@@ -238,10 +238,6 @@ func parseConfig(dirpath string) (AppInput, error) {
 			input.Args.LogDest = config.LogsDestination
 			input.Args.LogDestDefault = false
 
-		} else if input.Args.LogDest == "" {
-			input.Args.LogDest = "file"
-		} else {
-			input.Args.LogDestDefault = false
 		}
 
 		if input.DBProxyAddress == "" && config.DBProxyAddress != "" {
@@ -249,6 +245,14 @@ func parseConfig(dirpath string) (AppInput, error) {
 		}
 
 		input.Database = config.Database
+
+	}
+
+	if input.Args.LogDest == "" {
+		input.Args.LogDest = "file"
+		input.Args.LogDestDefault = true
+	} else {
+		input.Args.LogDestDefault = false
 	}
 
 	if !(input.Args.NodeHost != "" && input.Args.NodePort > 0) &&
